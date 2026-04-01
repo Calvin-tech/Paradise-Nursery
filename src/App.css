@@ -1,0 +1,272 @@
+:root {
+    --primary-green: #1b4332; /* Deep Forest */
+    --accent-green: #2d6a4f;  /* Foliage Green */
+    --danger-red: #c62828;
+    --bg-light: #f8f9fa;
+    --text-dark: #081c15;
+    --card-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    --nav-height: 80px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    height: var(--nav-height);
+    background: var(--primary-green);
+    box-shadow: var(--card-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links li:hover {
+    color: white;
+}
+
+/* White Hover Line Effect */
+.nav-links li::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.nav-links li:hover::after,
+.nav-links li.active::after {
+    width: 100%;
+}
+
+/* Dropdown Professional Styling */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    color: var(--text-dark);
+    min-width: 200px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 10px 0;
+    list-style: none;
+    border: 1px solid #eee;
+}
+
+.dropdown-content li {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.dropdown-content li:hover {
+    background-color: #f1f8e9;
+    color: var(--primary-green);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Landing Page */
+.landing-page {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1470058869958-2a77ade41c02?q=80&w=2070') center/cover;
+    color: white;
+}
+
+.landing-page h1 { font-size: 4rem; margin-bottom: 0.5rem; }
+.landing-page p { font-size: 1.5rem; margin-bottom: 2rem; }
+
+.get-started-btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    background: var(--accent-green);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.get-started-btn:hover { transform: scale(1.05); background: var(--primary-green); }
+
+/* Product Grid */
+.product-grid { padding: 2rem 5%; }
+.category-section { margin-bottom: 4rem; }
+.category-title { border-bottom: 2px solid #e0e0e0; padding-bottom: 1rem; margin-bottom: 2rem; }
+
+.plants-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+/* Plant Card */
+.plant-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: translateY 0.3s ease;
+}
+
+.plant-card:hover { transform: translateY(-10px); }
+
+.plant-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-to-cart-btn:disabled { background: #e0e0e0; color: #757575; cursor: not-allowed; }
+
+.add-to-cart-btn:not(:disabled):hover {
+    background: var(--accent-green);
+}
+
+.plant-button-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.remove-x-btn {
+    background-color: var(--danger-red);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background-color 0.3s;
+}
+
+.remove-x-btn:hover {
+    background-color: #b71c1c;
+}
+
+/* Cart Styling */
+.cart-page { padding: 4rem 5%; max-width: 900px; margin: 0 auto; min-height: 60vh; }
+.cart-header { text-align: center; color: var(--primary-green); margin-bottom: 3rem; }
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    box-shadow: var(--card-shadow);
+}
+
+.cart-item img { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; margin-right: 2.5rem; }
+
+.cart-controls { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.5rem; }
+
+.cart-controls button {
+    width: 35px; height: 35px;
+    border: 1px solid #e0e0e0;
+    background: white;
+    cursor: pointer;
+    border-radius: 50%;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.cart-controls button:hover:not(:disabled) {
+    background: var(--primary-green);
+    color: white;
+    border-color: var(--primary-green);
+}
+
+.delete-btn {
+    background-color: var(--danger-red) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    width: auto !important;
+    padding: 8px 20px !important;
+    font-size: 0.85rem !important;
+    margin-left: 1rem;
+}
+
+.delete-btn:hover {
+    background-color: #961919 !important;
+    transform: translateY(-2px);
+}
+
+.footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 3rem;
+    margin-top: 5rem;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--primary-green);
+}
+
+.footer-icons {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
